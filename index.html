@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anna — Glaciology &amp; Data</title>
+<meta name="description" content="Glaciological data science, ice, and photography from the Southern Patagonian Icefield.">
+
+<!-- Fonts: a technical grotesk for display, a quiet humanist sans for body, a mono for data/instrument readouts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============ SECTION 1 — GREETING ============ -->
+  <section id="greeting" class="section section--greeting">
+    <div class="topo-bg" aria-hidden="true"></div>
+    <div id="greetingStack" class="greeting-stack" aria-live="polite">
+      <!-- rows are injected by script.js -->
+    </div>
+    <div class="scroll-hint" aria-hidden="true">
+      <span>scroll</span>
+      <svg width="14" height="20" viewBox="0 0 14 20" fill="none">
+        <path d="M7 0 V18 M1 12 L7 18 L13 12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 2 — INTRO (oscilloscope bg) ============ -->
+  <section id="intro" class="section section--intro">
+    <canvas id="scopeCanvas" class="scope-canvas" aria-hidden="true"></canvas>
+    <div class="intro-content">
+      <p class="mono-label">46.5&deg; S, 73.3&deg; W &mdash; SOUTHERN PATAGONIAN ICEFIELD</p>
+      <h2 class="intro-heading">It's nice to meet you.</h2>
+      <p class="intro-body">
+        I'm Anna &mdash; a credit analyst by training and a builder by instinct. Most days I'm
+        learning about the world, math, and applications of math that allow me to better 
+	understand the world. This site showcases some projects I've done along the way.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 3 — PHOTOGRAPHY ============ -->
+<!--
+  <section id="photography" class="section section--photography">
+    <div class="photo-track">
+
+      <figure class="photo-frame">
+        <img src="assets/photos/photo-1.jpg" alt="Lago Grey, Patagonia" loading="lazy">
+        <figcaption class="mono-label">LAGO GREY &middot; PATAGONIA</figcaption>
+      </figure>
+
+      <figure class="photo-frame">
+        <img src="assets/photos/photo-2.jpg" alt="Southern Patagonian Icefield terminus" loading="lazy">
+        <figcaption class="mono-label">ICEFIELD TERMINUS</figcaption>
+      </figure>
+
+      <figure class="photo-frame">
+        <img src="assets/photos/photo-3.jpg" alt="Glacial ice detail" loading="lazy">
+        <figcaption class="mono-label">SURFACE ICE, DETAIL</figcaption>
+      </figure>
+
+    </div>
+  </section>
+-->
+
+  <!-- ============ SECTION 4 — PROJECTS ============ -->
+  <section id="projects" class="section section--projects">
+    <div class="projects-inner">
+      <p class="mono-label">SELECTED WORK</p>
+
+      <ul class="project-log">
+        <li class="project-entry">
+          <a class="project-title" href="https://panoranna.github.io/patagonia/viewer/index.html" target="_blank" rel="noopener">Southern Patagonian Ice Field, in 3D</a>
+	  <!--
+          <p class="project-desc">
+            An interactive terrain viewer of 4,092 Glaciers, combining a real DEM, kriged   elevation-change
+            residuals, and raw ICESat-2 point clouds &mdash; built with Three.js.
+          </p>
+	  -->
+          <p class="project-tags mono-label">THREE.JS &middot; HPC &middot; WEBGL &middot; Pykrig</p>
+        </li>
+
+        <li class="project-entry">
+          <a class="project-title" href="https://loanpoolaa.streamlit.app/" target="_blank" rel="noopener">Loan Pool Attribution Analysis</a>
+	  <!--
+          <p class="project-desc">
+            An interactive Streamlit dashboard for dynamic scenario modeling and real-time visualization
+	    of risk metrics of loan pool. Features Monte Carlo simulation frameworks to evaluate Loss Given Default
+	    and Expected loss distributions under macro stress scenarios.
+          </p>
+	  -->
+          <p class="project-tags mono-label">Streamlit &middot; SCIPY</p>
+        </li>
+
+        <li class="project-entry">
+          <a class="project-title" href="https://panoranna.github.io/power-market/index.html" target="_blank" rel="noopener">Power Market Modeling & Storage Optimization</a>
+	  <!--
+          <p class="project-desc">
+            1-page summary report of findings from analysis of power market dataset. 
+	    Included 
+            join to RGI 7.0 outlines, and vertical datum correction, checkpointed by year.
+          </p>
+	  -->
+          <p class="project-tags mono-label">Seaborn &middot; PANDAS</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>

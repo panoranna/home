@@ -1,0 +1,273 @@
+/* ============================================================
+   TOKENS
+   ============================================================ */
+:root {
+  --pink: #F7B4C6;
+  --pink-deep: #E38FA6;
+
+  --green-950: #0E1912; /* deep background green */
+  --green-800: #1B2E22; /* lighter panel green */
+
+  --ivory: #F5F1EA;     /* body text on green */
+  --slate: #9FB0A6;     /* muted secondary text on green */
+  --ink:   #16241C;     /* body text on pink (dark green ink) */
+
+  --signal: #F7B4C6;    /* oscilloscope trace */
+
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+
+/* ============================================================
+   RESET / BASE
+   ============================================================ */
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--green-950);
+  color: var(--ivory);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+html {
+  scroll-snap-type: y proximity;
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 3px;
+}
+
+.mono-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: currentColor;
+  opacity: 0.7;
+}
+
+.section {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  scroll-snap-align: start;
+}
+
+/* ============================================================
+   SECTION 1 — GREETING
+   ============================================================ */
+.section--greeting {
+  background: var(--pink);
+  color: var(--ink);
+  flex-direction: column;
+}
+
+.topo-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.16;
+  background-image:
+    repeating-radial-gradient(circle at 20% 30%, transparent 0, transparent 38px, var(--ink) 39px, transparent 40px),
+    repeating-radial-gradient(circle at 80% 75%, transparent 0, transparent 52px, var(--ink) 53px, transparent 54px);
+  background-size: 100% 100%;
+  pointer-events: none;
+}
+
+.greeting-stack {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(4px, 1.2vw, 12px);
+  width: 100%;
+  padding: 0 24px;
+}
+
+.greeting-row {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-style: italic;
+  font-size: clamp(1.8rem, 8vw, 5rem);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  text-align: center;
+  margin: 0;
+}
+
+.scroll-hint {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink);
+  opacity: 0.6;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  animation: hint-bounce 2.2s ease-in-out infinite;
+}
+
+@keyframes hint-bounce {
+  0%, 100% { transform: translate(-50%, 0); }
+  50% { transform: translate(-50%, 6px); }
+}
+
+/* ============================================================
+   SECTION 2 — INTRO (oscilloscope background)
+   ============================================================ */
+.section--intro {
+  background: var(--green-950);
+  color: var(--ivory);
+  justify-content: flex-start;
+}
+
+.scope-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  opacity: 0.6;
+}
+
+.intro-content {
+  position: relative;
+  z-index: 1;
+  max-width: 640px;
+  padding: 0 6vw;
+}
+
+.intro-content .mono-label { color: var(--signal); opacity: 0.85; margin-bottom: 18px; }
+
+.intro-heading {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  line-height: 1.08;
+  margin: 0 0 20px;
+  color: var(--ivory);
+}
+
+.intro-body {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--slate);
+  max-width: 56ch;
+  margin: 0;
+}
+
+/* ============================================================
+   SECTION 3 — PHOTOGRAPHY
+   ============================================================ */
+.section--photography {
+  background: var(--green-950);
+  padding: 0;
+  display: block;
+  height: auto;
+  min-height: 0;
+}
+
+.photo-track { width: 100%; }
+
+.photo-frame {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  margin: 0;
+  scroll-snap-align: start;
+}
+
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-frame figcaption {
+  position: absolute;
+  left: 24px;
+  bottom: 24px;
+  color: var(--ivory);
+  padding: 8px 12px;
+  background: linear-gradient(90deg, rgba(14,25,18,0.55), transparent 70%);
+  opacity: 0.9;
+}
+
+/* ============================================================
+   SECTION 4 — PROJECTS
+   ============================================================ */
+.section--projects {
+  background: var(--pink);
+  color: var(--ink);
+  align-items: flex-start;
+  padding: 100px 0;
+}
+
+.projects-inner {
+  max-width: 760px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 6vw;
+}
+
+.project-log {
+  list-style: none;
+  margin: 32px 0 0;
+  padding: 0;
+}
+
+.project-entry {
+  padding: 28px 0;
+  border-top: 1px solid rgba(22, 36, 28, 0.18);
+}
+.project-entry:last-child {
+  border-bottom: 1px solid rgba(22, 36, 28, 0.18);
+}
+
+.project-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.15rem, 2.4vw, 1.5rem);
+  text-decoration: none;
+  color: var(--ink);
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.15s ease;
+}
+.project-title:hover,
+.project-title:focus-visible {
+  border-bottom-color: var(--ink);
+}
+
+.project-desc {
+  margin: 10px 0 12px;
+  color: rgba(22, 36, 28, 0.72);
+  max-width: 62ch;
+  line-height: 1.65;
+}
+
+.project-tags { color: rgba(22, 36, 28, 0.5); }
+
+/* ============================================================
+   REDUCED MOTION
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  .scroll-hint { animation: none; }
+  html { scroll-behavior: auto; }
+}
